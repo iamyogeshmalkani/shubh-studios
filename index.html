@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shubh Studios</title>
+<meta name="description" content="Wedding invitation templates by Shubh Studios, each with a video and every page.">
+<meta name="theme-color" content="#faf0de">
+<meta property="og:title" content="Shubh Studios">
+<meta property="og:description" content="Wedding invitation templates, each with a video and every page.">
+<meta property="og:image" content="https://iamyogeshmalkani.github.io/shubh-studios/img/share.jpg">
+<meta property="og:url" content="https://iamyogeshmalkani.github.io/shubh-studios/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@500&display=swap">
+<style>
+:root{--paper:#faf0de;--maroon:#6c1220;--gut:clamp(16px,4vw,64px);--gap:clamp(14px,1.8vw,28px);--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--maroon);font:500 16px/1.4 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;width:100%;height:100%;object-fit:cover}
+a{color:inherit}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+
+/* first screen: the name, and every cover */
+.top{min-height:100svh;padding:clamp(28px,5vh,56px) var(--gut) clamp(24px,5vh,56px);display:grid;grid-template-rows:1fr auto;gap:clamp(24px,4vh,48px)}
+.top h1{margin:0;place-self:center;width:min(78vw,60svh,600px)}
+.top h1 img{height:auto}
+.covers{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(11,1fr);gap:clamp(8px,.9vw,16px)}
+.covers a{display:block;aspect-ratio:9/16;border-radius:6px;overflow:hidden;box-shadow:0 1px 2px #3a0a1033,0 10px 24px -12px #3a0a1066;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+
+/* one template */
+.t{--h:min(82svh,820px);background:var(--g);color:var(--i);min-height:100svh;padding:9svh var(--gut);display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(28px,4vw,64px);align-items:stretch;align-content:center}
+.stage{display:flex;gap:var(--gap)}
+.film,.slides{height:var(--h);aspect-ratio:9/16;border-radius:10px;overflow:hidden;position:relative;background:#0002;box-shadow:0 24px 50px -24px #0009}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.slides::-webkit-scrollbar,.stage::-webkit-scrollbar,.covers::-webkit-scrollbar{display:none}
+.slides img{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+.side{display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+h2{margin:0;font:400 clamp(40px,4.3vw,74px)/1 Gloock,Georgia,serif;letter-spacing:-.01em;text-wrap:balance}
+.ctl{display:flex;align-items:center;gap:12px}
+.n{min-width:3.4em;font-variant-numeric:tabular-nums;font-size:17px}
+button{font:inherit;color:inherit;background:none;border:1.5px solid currentColor;border-radius:50%;width:52px;height:52px;padding:0;display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,transform .2s var(--ease),opacity .2s}
+button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+button:active{transform:scale(.94)}
+button[disabled]{opacity:.35;cursor:default}
+.film button{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border:0;background:#0008;color:#fff}
+.film button svg{fill:currentColor;stroke:none}
+.film .go{display:none}.film.off .go{display:block}.film.off .st{display:none}
+/* every second template mirrors, so the words change sides */
+.t:nth-of-type(even){grid-template-columns:minmax(0,1fr) auto}
+.t:nth-of-type(even) .stage{order:2;flex-direction:row-reverse}
+.t:nth-of-type(even) .side{order:1;align-items:flex-end;text-align:right}
+
+footer{padding:40px var(--gut);display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between}
+footer a.ig{font:400 clamp(24px,3vw,40px)/1.1 Gloock,Georgia,serif;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .35s var(--ease);padding:8px 0}
+footer small{font-size:13px;max-width:60ch}
+
+@media(hover:hover){
+  .covers a:hover{transform:translateY(-6px);box-shadow:0 2px 4px #3a0a1033,0 22px 34px -14px #3a0a1088}
+  .side button:not([disabled]):hover{background:var(--i);color:var(--g)}
+  .film button:hover{background:#000b}
+  footer a.ig:hover{background-size:100% 2px}
+}
+/* tablets: name above, the two frames below */
+@media(max-width:1099px){
+  .t,.t:nth-of-type(even){--h:min(72svh,calc((100vw - 2*var(--gut) - var(--gap))/2*16/9));grid-template-columns:auto;justify-content:center;row-gap:28px}
+  .side,.t:nth-of-type(even) .side{order:0;flex-direction:row;align-items:center;text-align:left}
+  .stage,.t:nth-of-type(even) .stage{order:1;flex-direction:row}
+}
+/* phones: one row to swipe, the video first and then each page */
+@media(max-width:699px){
+  .covers{display:flex;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-inline:calc(var(--gut)*-1);padding:4px var(--gut) 20px;scroll-padding-inline:var(--gut)}
+  .covers li{flex:0 0 min(38vw,24svh);scroll-snap-align:start}
+  .t,.t:nth-of-type(even){--h:min(70svh,calc(78vw*16/9));display:block;min-height:0;padding:56px 0}
+  .side,.t:nth-of-type(even) .side{padding:0 var(--gut);margin-bottom:22px}
+  h2{font-size:clamp(34px,10vw,44px)}
+  .ctl button{display:none}.n{min-width:0;white-space:nowrap}
+  .stage,.t:nth-of-type(even) .stage{gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--gut) 8px;scroll-padding-inline:var(--gut)}
+  .slides{display:contents}
+  .film,.slides img{flex:0 0 auto;height:var(--h);width:auto;aspect-ratio:9/16;border-radius:10px;scroll-snap-align:start;scroll-snap-stop:always}
+  footer{padding-block:32px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1><img src="img/logo.webp" alt="Shubh Studios" width="1100" height="849"></h1>
+  <nav aria-label="Templates"><ul class="covers" id="covers"></ul></nav>
+</header>
+<main id="list"></main>
+<footer>
+  <a class="ig" href="https://www.instagram.com/theshubhstudios">@theshubhstudios</a>
+  <small>Dholak photograph by adil113, CC BY 2.0, cropped and cut out.</small>
+</footer>
+<script>
+{
+// id, name, ground, ink, number of pages
+const T=[
+  ['pahadi','Pahadi','#8f2418','#fff3dc',6],
+  ['photo','Photo Card','#e3c4a8','#5e1f1b',5],
+  ['filmi','Housefull','#1b1a40','#f9c92c',5],
+  ['cartoon','Cartoon','#f2cdd6','#7d1f38',6],
+  ['tamil','Olai','#0f5a60','#f3e2b2',5],
+  ['editorial','The Thread','#c9341d','#fff5ea',5],
+  ['bengali','Shubhodrishti','#2f6427','#f7f0dc',5],
+  ['pahadi-film','Pahadi Film','#f6c544','#6b1712',8],
+  ['reception','Kumaoni Reception','#1d5488','#fdf0d8',5],
+  ['south','South Indian','#ee8a2a','#521109',8],
+  ['bengali-pages','Bengali','#a8101f','#fdf3df',5],
+];
+const $=(s,r=document)=>r.querySelector(s);
+const arrow=d=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+$('#covers').innerHTML=T.map(([id,name])=>`<li><a href="#${id}" aria-label="${name}"><img src="img/${id}-1.webp" alt="" width="450" height="800"></a></li>`).join('');
+$('#list').innerHTML=T.map(([id,name,g,i,n])=>`
+<section class="t" id="${id}" aria-label="${name}" style="--g:${g};--i:${i}">
+  <div class="stage">
+    <div class="film"><video muted loop playsinline preload="none" poster="img/${id}-1.webp" data-src="video/${id}.mp4" aria-label="${name}, video"></video>
+      <button type="button" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="st" d="M7 5h3.6v14H7zM13.4 5H17v14h-3.6z"/><path class="go" d="M8 5l11 7-11 7z"/></svg></button></div>
+    <div class="slides" tabindex="0" role="group" aria-label="${name}, pages">${Array.from({length:n},(_,k)=>`<img src="img/${id}-${k+1}.webp" alt="${name}, page ${k+1}" width="900" height="1600" loading="lazy" decoding="async">`).join('')}</div>
+  </div>
+  <div class="side"><h2>${name}</h2>
+    <div class="ctl"><span class="n"></span><button type="button" class="p" aria-label="Previous page">${arrow('M14.5 5l-7 7 7 7')}</button><button type="button" class="x" aria-label="Next page">${arrow('M9.5 5l7 7-7 7')}</button></div></div>
+</section>`).join('');
+
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const near=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const v=e.target;if(!v.src)v.src=v.dataset.src;near.unobserve(v)}},{rootMargin:'60% 0px'});
+const t0=(v,on)=>{v.near=on;v.since=performance.now()};
+const seen=new IntersectionObserver(es=>{for(const e of es){const v=e.target;t0(v,e.isIntersecting);if(e.isIntersecting&&!v.held){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}},{threshold:.35});
+for(const t of document.querySelectorAll('.t')){
+  const v=$('video',t),film=$('.film',t),pp=$('button',film),slides=$('.slides',t),stage=$('.stage',t),imgs=[...slides.children],n=$('.n',t),prev=$('.p',t),next=$('.x',t);
+  v.held=calm;film.classList.toggle('off',calm);
+  near.observe(v);seen.observe(v);
+  const mark=()=>{film.classList.toggle('off',v.held);pp.setAttribute('aria-label',v.held?'Play':'Pause')};
+  pp.onclick=()=>{v.held=!v.held;mark();if(v.held)v.pause();else{if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}};
+  mark();
+  // on a phone the video and pages share one row; elsewhere the pages have their own frame
+  const row=()=>getComputedStyle(slides).display==='contents';
+  let i=-1,q=0,own=false;// own: the visitor has taken over the pages
+  const paint=()=>{q=0;let k;
+    if(row()){const a=stage.getBoundingClientRect(),c=a.left+a.width/2;k=[film,...imgs].reduce((b,el,j)=>{const r=el.getBoundingClientRect(),d=Math.abs(r.left+r.width/2-c);return d<b[0]?[d,j]:b},[1e9,0])[1];n.textContent=`${k+1} / ${imgs.length+1}`}
+    else{k=Math.round(slides.scrollLeft/slides.clientWidth);n.textContent=`${k+1} / ${imgs.length}`}
+    if(k!==i){i=k;prev.disabled=k===0;next.disabled=k===imgs.length-1}};
+  const go=k=>{k=Math.max(0,Math.min(imgs.length-1,k));for(const m of [imgs[k],imgs[k+1]])if(m)m.loading='eager';slides.scrollTo({left:k*slides.clientWidth,behavior:calm?'auto':'smooth'})};
+  const queue=()=>{if(!q)q=requestAnimationFrame(paint)};
+  slides.addEventListener('scroll',queue,{passive:true});stage.addEventListener('scroll',queue,{passive:true});
+  const mine=()=>{own=true};
+  prev.onclick=()=>{mine();go(i-1)};next.onclick=()=>{mine();go(i+1)};
+  slides.onclick=()=>{if(!row()){mine();go(i===imgs.length-1?0:i+1)}};
+  slides.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))mine()},{passive:true});slides.addEventListener('touchstart',mine,{passive:true});
+  // pages turn one by one while the template is on screen
+  setInterval(()=>{if(own||v.held||!v.near||document.hidden||row()||performance.now()-v.since<2500)return;v.since=performance.now();go(i===imgs.length-1?0:i+1)},500);
+  slides.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();mine();go(i+d)}};
+  new ResizeObserver(()=>{if(!row()&&i>0)slides.scrollLeft=Math.min(i,imgs.length-1)*slides.clientWidth;i=-1;paint()}).observe(slides.parentElement);
+  paint();
+}
+}
+</script>
+</body>
+</html>
