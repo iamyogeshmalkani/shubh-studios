@@ -27,32 +27,33 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 :focus-visible{outline:2px solid currentColor;outline-offset:4px}
 
 /* gallery */
-header{display:grid;place-items:center;padding:max(20px,env(safe-area-inset-top)) var(--gut) 22px}
-h1{margin:0;width:clamp(136px,14vw,196px)}
+header{display:grid;justify-items:center;gap:12px;padding:max(24px,env(safe-area-inset-top)) var(--gut) 14px;text-align:center}
+h1{margin:0;width:clamp(128px,12vw,168px)}
 h1 img{height:auto}
-.wall{list-style:none;margin:0;padding:0 var(--gut);max-width:1560px;margin-inline:auto;display:grid;grid-template-columns:repeat(2,1fr);gap:26px var(--gap)}
-.card{display:flex;flex-direction:column;height:100%}
-.pic{position:relative;aspect-ratio:9/16;border-radius:4px;overflow:hidden;background:#e4e1dd;box-shadow:0 0 0 1px #241a1b0f,0 1px 2px #241a1b14,0 18px 34px -22px #241a1b66;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
-.pic video{position:absolute;inset:0;opacity:0;transition:opacity .6s}
-.pic video.on{opacity:1}
+header p{margin:0;color:var(--soft);font-size:15px}
+.tabs{position:sticky;top:0;z-index:2;background:var(--ground);display:flex;gap:8px;justify-content:safe center;overflow-x:auto;scrollbar-width:none;padding:10px var(--gut);border-bottom:1px solid #241a1b14}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:40px;padding:0 18px;border-radius:20px;border:1px solid #241a1b2e;font-weight:500;white-space:nowrap;transition:background .2s,color .2s}
+.tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--ground)}
+.tabs button:focus-visible{outline-offset:-4px}
+.wall{--n:2;list-style:none;margin:0 auto;padding:22px var(--gut) 0;max-width:1180px;display:flex;flex-wrap:wrap;justify-content:center;gap:26px var(--gap)}
+.wall li{width:calc((100% - (var(--n) - 1)*var(--gap))/var(--n))}
+.wall li[hidden]{display:none}
+.card{display:flex;flex-direction:column;height:100%;text-align:center}
+.pic{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#e4e1dd;box-shadow:0 0 0 1px #241a1b0f,0 1px 2px #241a1b14,0 18px 34px -22px #241a1b66;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.play{position:absolute;left:50%;bottom:12px;translate:-50% 0;width:42px;height:42px;border-radius:50%;background:#0009;display:grid;place-items:center}
+.play svg{width:18px;height:18px;fill:#fff;stroke:none}
 .name{font:400 18px/24px "Gilda Display",Georgia,serif;padding-top:11px}
-.sec{max-width:1560px;margin-inline:auto}
-.sec+.sec{margin-top:40px}
-.head{margin:0;padding:0 var(--gut) 16px;font:400 24px/30px "Gilda Display",Georgia,serif}
-.igc{max-width:360px;margin:44px auto 0;padding:0 var(--gut)}
-.ig{height:100%;display:flex;align-items:center;justify-content:center;gap:12px;min-height:64px;border-radius:4px;border:1px solid #241a1b33;font-weight:500;transition:background .25s,color .25s}
+.name small{display:block;font:400 13px/18px Figtree,system-ui,sans-serif;color:var(--soft)}
+.igc{max-width:360px;margin:48px auto 0;padding:0 var(--gut)}
+.ig{height:100%;display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;border-radius:28px;border:1px solid #241a1b33;font-weight:500;transition:background .25s,color .25s}
 .ig svg{width:22px;height:22px;flex:none}
 .ig:active{background:var(--ink);color:var(--ground)}
 svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 footer{padding:36px var(--gut) max(28px,env(safe-area-inset-bottom));color:var(--soft);font-size:13px;text-align:center}
 @media(max-width:350px){.name{font-size:15px}}
-@media(min-width:700px){
-  header{padding-block:36px 34px}
-  .wall{grid-template-columns:repeat(3,1fr);row-gap:28px}
-  .sec+.sec{margin-top:56px}
-  .head{font-size:28px;line-height:34px;padding-bottom:20px}
-}
-@media(min-width:1000px){.wall{grid-template-columns:repeat(5,1fr)}}
+@media(min-width:700px){.wall{--n:3;padding-top:32px}}
+@media(min-width:1000px){.wall{--n:4}}
 @media(hover:hover){
   .card:hover .pic{transform:translateY(-4px);box-shadow:0 0 0 1px #241a1b0f,0 2px 4px #241a1b14,0 30px 44px -24px #241a1b80}
   .ig:hover{background:var(--ink);color:var(--ground)}
@@ -100,7 +101,8 @@ h2{margin:0;font:400 22px/1.2 "Gilda Display",Georgia,serif}h2:focus-visible{out
 </style>
 </head>
 <body>
-<header><h1><img src="img/logo.webp" alt="Shubh Studios" width="1100" height="849"></h1></header>
+<header><h1><img src="img/logo.webp" alt="Shubh Studios" width="1100" height="849"></h1><p>Wedding invitations. Tap a design to preview it.</p></header>
+<nav class="tabs" aria-label="Categories"></nav>
 <main id="wall"></main>
 <footer>Dholak photograph by adil113, CC BY 2.0, cropped and cut out.</footer>
 <dialog id="view" aria-labelledby="vn">
@@ -114,9 +116,8 @@ h2{margin:0;font:400 22px/1.2 "Gilda Display",Georgia,serif}h2:focus-visible{out
 {
 // sections in page order; each design is id, name, number of pages
 const S=[
-  ['Kumaoni Pahadi',[
+  ['Pahadi',[
     ['pahadi','Pahadi',6],
-    ['pahadi-film','Pahadi Film',8],
     ['reception','Kumaoni Reception',5],
     ['garhwali','Garhwali Kumaoni Mix',5],
   ]],
@@ -142,24 +143,14 @@ const $=(s,r=document)=>r.querySelector(s),calm=matchMedia('(prefers-reduced-mot
 const root=document.documentElement,wall=$('#wall'),view=$('#view'),track=$('.track'),thumbs=$('.thumbs'),L=$('.side.l'),Rr=$('.side.r'),tint=$('meta[name=theme-color]');
 
 /* gallery ---------------------------------------------------------------- */
-const card=([id,name])=>{const i=T.findIndex(t=>t[0]===id);return `<li><a class="card" href="#${id}" data-id="${id}"><span class="pic"><img src="img/s/${id}-1.webp" alt="" width="540" height="960"${i>4?' loading="lazy"':''}><video muted playsinline preload="none" data-src="video/s/${id}.mp4" aria-hidden="true" tabindex="-1"></video></span><span class="name">${name}</span></a></li>`};
-wall.innerHTML=S.map(([title,list],k)=>`<section class="sec" aria-labelledby="s${k}"><h2 class="head" id="s${k}">${title}</h2><ul class="wall">${list.map(card).join('')}</ul></section>`).join('')
+const card=([id,name,,group],i)=>`<li data-g="${group}"><a class="card" href="#${id}" data-id="${id}"><span class="pic"><img src="img/s/${id}-1.webp" alt="" width="540" height="960"${i>3?' loading="lazy"':''}><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></span><span class="name">${name}<small>${group}</small></span></a></li>`;
+wall.innerHTML=`<ul class="wall">${S.flatMap(([g,list])=>list.map(t=>[t[0],t[1],t[2],g])).map(card).join('')}</ul>`
  +`<div class="igc"><a class="ig" href="https://www.instagram.com/theshubhstudios"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8h.01"/></svg>@theshubhstudios</a></div>`;
-const cards=[...wall.querySelectorAll('.card')],vids=cards.map(c=>$('video',c));
-// one card moves at a time: it opens, settles back to its cover, then the next one on screen takes its turn
-let live=-1,shown=new Set(),timer=0;
-const load=v=>{if(!v.src){v.src=v.dataset.src}};
-const rest=()=>{if(live<0)return;const v=vids[live];live=-1;v.classList.remove('on');v.pause()};
-const start=i=>{rest();if(calm||view.open||document.hidden||i==null)return;const v=vids[i];live=i;load(v);v.currentTime=0;v.play().then(()=>{if(live===i)v.classList.add('on')}).catch(()=>{if(live===i)live=-1})};
-const after=i=>{const s=[...shown].sort((a,b)=>a-b);return s.find(k=>k>i)??s[0]};
-const soon=(i,ms)=>{clearTimeout(timer);timer=setTimeout(()=>start(after(i)),ms)};
-vids.forEach((v,i)=>{
-  v.addEventListener('ended',()=>{if(live===i){rest();soon(i,900)}});
-});
-const io=new IntersectionObserver(es=>{for(const e of es){const i=cards.indexOf(e.target.parentElement);if(e.isIntersecting)shown.add(i);else{shown.delete(i);if(live===i)rest()}}if(live<0)soon(-1,500)},{threshold:.6});
-for(const c of cards)io.observe($('.pic',c));
-if(matchMedia('(hover:hover)').matches)cards.forEach((c,i)=>c.addEventListener('pointerenter',()=>{if(live!==i){clearTimeout(timer);start(i)}}));
-document.addEventListener('visibilitychange',()=>{if(document.hidden){rest();$('video',track)?.pause()}else if(view.open)film();else soon(-1,500)});
+const cards=[...wall.querySelectorAll('.card')],tabs=$('.tabs');
+tabs.innerHTML=['All',...S.map(s=>s[0])].map((g,k)=>`<button type="button" aria-pressed="${!k}">${g}</button>`).join('');
+const only=g=>{[...tabs.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===g));cards.forEach(c=>{c.parentElement.hidden=g!=='All'&&c.parentElement.dataset.g!==g})};
+tabs.onclick=e=>{const b=e.target.closest('button');if(!b)return;only(b.textContent);if(scrollY>wall.offsetTop-tabs.offsetHeight)scrollTo({top:wall.offsetTop-tabs.offsetHeight})};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)$('video',track)?.pause();else if(view.open)film()});
 
 /* viewer ----------------------------------------------------------------- */
 let cur=-1,at=0,held=false,pushed=false,raf=0;
@@ -180,8 +171,8 @@ const fill=i=>{cur=i;const [id,name,n]=T[i],[nid,nname]=T[(i+1)%T.length];held=c
    +`<button class="next" type="button"><img src="img/s/${nid}-1.webp" alt="" loading="lazy"><span><small>Next design</small>${nname}</span></button>`;
   thumbs.innerHTML=`<button type="button" aria-label="Video"><img src="img/t/${id}-1.webp" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>`+pages(n,k=>`<button type="button" aria-label="Page ${k}"><img src="img/t/${id}-${k}.webp" alt=""></button>`);
   at=0;track.scrollLeft=0};
-const show=i=>{rest();clearTimeout(timer);fill(i);if(!view.open){view.showModal();root.classList.add('open');tint.content='#151313'}go(0,true);paint(true);$('#vn').focus({preventScroll:true})};
-const hide=()=>{$('video',track)?.pause();view.close();root.classList.remove('open');tint.content='#f4f3f1';const c=cards[cur];c.scrollIntoView({block:'nearest'});c.focus({preventScroll:true});soon(cur-1,900)};
+const show=i=>{fill(i);if(!view.open){view.showModal();root.classList.add('open');tint.content='#151313'}go(0,true);paint(true);$('#vn').focus({preventScroll:true})};
+const hide=()=>{$('video',track)?.pause();view.close();root.classList.remove('open');tint.content='#f4f3f1';const c=cards[cur];c.scrollIntoView({block:'nearest'});c.focus({preventScroll:true})};
 // the card grows into the viewer and shrinks back
 const morph=(from,to,run)=>{if(calm||!document.startViewTransition)return run();const a=from();if(a)a.style.viewTransitionName='card';const t=document.startViewTransition(()=>{if(a)a.style.viewTransitionName='';run();const b=to();if(b)b.style.viewTransitionName='card'});t.ready.catch(()=>{});t.finished.catch(()=>{}).finally(()=>{const b=to();if(b)b.style.viewTransitionName=''})};
 const pic=()=>$('.pic',cards[cur]),slide=()=>slides()[at];
