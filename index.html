@@ -31,12 +31,17 @@ header{display:grid;justify-items:center;gap:12px;padding:max(24px,env(safe-area
 h1{margin:0;width:clamp(128px,12vw,168px)}
 h1 img{height:auto}
 header p{margin:0;color:var(--soft);font-size:15px}
-.tabs{position:sticky;top:0;z-index:2;background:var(--ground);display:flex;gap:8px;justify-content:safe center;overflow-x:auto;scrollbar-width:none;padding:10px var(--gut);border-bottom:1px solid #241a1b14}
-.tabs::-webkit-scrollbar{display:none}
+.tabs{position:sticky;top:0;z-index:2;background:var(--ground);display:grid;gap:10px;padding:10px 0;border-bottom:1px solid #241a1b14}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:420px;margin:0 auto;padding:0 var(--gut)}
+.cats{display:flex;gap:8px;justify-content:safe center;overflow-x:auto;scrollbar-width:none;padding:0 var(--gut)}
+.cats::-webkit-scrollbar{display:none}
+.cats[hidden],.band[hidden]{display:none}
 .tabs button{flex:none;min-height:40px;padding:0 18px;border-radius:20px;border:1px solid #241a1b2e;font-weight:500;white-space:nowrap;transition:background .2s,color .2s}
+.tabs .price button{min-height:54px;padding:6px 4px;border-radius:14px;font-size:13px;line-height:1.3}
+.price b{display:block;font:400 21px/1.2 "Gilda Display",Georgia,serif}
 .tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--ground)}
 .tabs button:focus-visible{outline-offset:-4px}
-.wall{--n:2;list-style:none;margin:0 auto;padding:22px var(--gut) 0;max-width:1180px;display:flex;flex-wrap:wrap;justify-content:center;gap:26px var(--gap)}
+.wall{--n:2;list-style:none;margin:0 auto;padding:16px var(--gut) 0;max-width:1180px;display:flex;flex-wrap:wrap;justify-content:center;gap:26px var(--gap)}
 .wall li{width:calc((100% - (var(--n) - 1)*var(--gap))/var(--n))}
 .wall li[hidden]{display:none}
 .card{display:flex;flex-direction:column;height:100%;text-align:center}
@@ -52,7 +57,9 @@ header p{margin:0;color:var(--soft);font-size:15px}
 svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 footer{padding:36px var(--gut) max(28px,env(safe-area-inset-bottom));color:var(--soft);font-size:13px;text-align:center}
 @media(max-width:350px){.name{font-size:15px}}
-@media(min-width:700px){.wall{--n:3;padding-top:32px}}
+@media(min-width:700px){.wall{--n:3;padding-top:22px}}
+@media(max-width:699px){.cats{flex-wrap:wrap;justify-content:center;overflow:visible;gap:6px;padding:0 10px}.tabs .cats button{min-height:36px;padding:0 11px;font-size:14px}}
+@media(max-width:350px){.cats{gap:4px;padding-inline:8px}.tabs .cats button{padding:0 9px;font-size:13px}}
 @media(min-width:1000px){.wall{--n:4}}
 @media(hover:hover){
   .card:hover .pic{transform:translateY(-4px);box-shadow:0 0 0 1px #241a1b0f,0 2px 4px #241a1b14,0 30px 44px -24px #241a1b80}
@@ -102,7 +109,7 @@ h2{margin:0;font:400 22px/1.2 "Gilda Display",Georgia,serif}h2:focus-visible{out
 </head>
 <body>
 <header><h1><img src="img/logo.webp" alt="Shubh Studios" width="1100" height="849"></h1><p>Wedding invitations. Tap a design to preview it.</p></header>
-<nav class="tabs" aria-label="Categories"></nav>
+<nav class="tabs" aria-label="Price and category"><div class="price"></div><div class="cats"></div></nav>
 <main id="wall"></main>
 <footer>Dholak photograph by adil113, CC BY 2.0, cropped and cut out.</footer>
 <dialog id="view" aria-labelledby="vn">
@@ -124,10 +131,6 @@ const S=[
     ['reception','Kumaoni Reception',5],
     ['garhwali','Garhwali Kumaoni Mix',5],
   ]],
-  ['Save the Date',[
-    ['savedate','Triyuginarayan',1],
-    ['guesswhat','Guess What?',5],
-  ]],
   ['Bengali',[
     ['bengali','Bengali',5],
   ]],
@@ -139,6 +142,10 @@ const S=[
     ['photo','Photo Card',5],
     ['cartoon','Cartoon',6],
   ]],
+  ['Save the Date',[
+    ['savedate','Triyuginarayan',1],
+    ['guesswhat','Guess What?',5],
+  ]],
 ];
 const T=S.flatMap(s=>s[1]);
 const $=(s,r=document)=>r.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -146,12 +153,22 @@ const root=document.documentElement,wall=$('#wall'),view=$('#view'),track=$('.tr
 
 /* gallery ---------------------------------------------------------------- */
 const card=([id,name,,group],i)=>`<li data-g="${group}"><a class="card" href="#${id}" data-id="${id}"><span class="pic"><img src="img/s/${id}-1.webp" alt="" width="540" height="960"${i>3?' loading="lazy"':''}><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></span><span class="name">${name}<small>${group}</small></span></a></li>`;
-wall.innerHTML=`<ul class="wall">${S.flatMap(([g,list])=>list.map(t=>[t[0],t[1],t[2],g])).map(card).join('')}</ul>`
+// price bands; Save the Date is last in S, so cards stay in the same order as T
+const P=[['Invitations','₹499',g=>g!=='Save the Date'],['Save the Date','₹299',g=>g==='Save the Date']];
+const all=S.flatMap(([g,list])=>list.map(t=>[t[0],t[1],t[2],g]));
+let i=0;
+wall.innerHTML=P.map(([title,price,has])=>`<section class="band" aria-label="${title}, ${price}"><ul class="wall">${all.filter(t=>has(t[3])).map(t=>card(t,i++)).join('')}</ul></section>`).join('')
  +`<div class="igc"><a class="ig" href="https://www.instagram.com/theshubhstudios"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8h.01"/></svg>@theshubhstudios</a></div>`;
 const cards=[...wall.querySelectorAll('.card')],tabs=$('.tabs');
-tabs.innerHTML=['All',...S.map(s=>s[0])].map((g,k)=>`<button type="button" aria-pressed="${!k}">${g}</button>`).join('');
-const only=g=>{[...tabs.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===g));cards.forEach(c=>{c.parentElement.hidden=g!=='All'&&c.parentElement.dataset.g!==g})};
-tabs.onclick=e=>{const b=e.target.closest('button');if(!b)return;only(b.textContent);if(scrollY>wall.offsetTop-tabs.offsetHeight)scrollTo({top:wall.offsetTop-tabs.offsetHeight})};
+const bands=[...wall.querySelectorAll('.band')],price=$('.price'),cats=$('.cats');
+price.innerHTML=P.map(([title,cost])=>`<button type="button"><b>${cost}</b>${title}</button>`).join('');
+cats.innerHTML=['All',...S.map(s=>s[0]).filter(P[0][2])].map(g=>`<button type="button">${g}</button>`).join('');
+let band=0;
+const press=(box,on)=>[...box.children].forEach((b,k)=>b.setAttribute('aria-pressed',on(b,k)));
+// b is the price band (0 or 1), g the category inside it
+const only=(b,g='All')=>{band=b;press(price,(_,k)=>k===b);press(cats,x=>x.textContent===g);cats.hidden=b!==0;bands.forEach((el,k)=>el.hidden=k!==b);cards.forEach(c=>{c.parentElement.hidden=g!=='All'&&c.parentElement.dataset.g!==g})};
+only(0);
+tabs.onclick=e=>{const b=e.target.closest('button');if(!b)return;b.parentElement===price?only([...price.children].indexOf(b)):only(0,b.textContent);if(scrollY>wall.offsetTop-tabs.offsetHeight)scrollTo({top:wall.offsetTop-tabs.offsetHeight})};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)$('video',track)?.pause();else if(view.open)film()});
 
 /* viewer ----------------------------------------------------------------- */
@@ -174,7 +191,7 @@ const fill=i=>{cur=i;const [id,name,n]=T[i],[nid,nname]=T[(i+1)%T.length];held=c
   thumbs.innerHTML=`<button type="button" aria-label="Video"><img src="img/t/${id}-1.webp" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>`+pages(n,k=>`<button type="button" aria-label="Page ${k}"><img src="img/t/${id}-${k}.webp" alt=""></button>`);
   at=0;track.scrollLeft=0};
 const show=i=>{fill(i);if(!view.open){view.showModal();root.classList.add('open');tint.content='#151313'}go(0,true);paint(true);$('#vn').focus({preventScroll:true})};
-const hide=()=>{$('video',track)?.pause();view.close();root.classList.remove('open');tint.content='#f4f3f1';const c=cards[cur];c.scrollIntoView({block:'nearest'});c.focus({preventScroll:true})};
+const hide=()=>{$('video',track)?.pause();view.close();root.classList.remove('open');tint.content='#f4f3f1';const c=cards[cur],k=bands.indexOf(c.closest('.band'));if(k!==band||c.parentElement.hidden)only(k);c.scrollIntoView({block:'nearest'});c.focus({preventScroll:true})};
 // the card grows into the viewer and shrinks back
 const morph=(from,to,run)=>{if(calm||!document.startViewTransition)return run();const a=from();if(a)a.style.viewTransitionName='card';const t=document.startViewTransition(()=>{if(a)a.style.viewTransitionName='';run();const b=to();if(b)b.style.viewTransitionName='card'});t.ready.catch(()=>{});t.finished.catch(()=>{}).finally(()=>{const b=to();if(b)b.style.viewTransitionName=''})};
 const pic=()=>$('.pic',cards[cur]),slide=()=>slides()[at];
