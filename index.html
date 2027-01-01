@@ -36,6 +36,7 @@ header p{margin:0;color:var(--soft);font-size:15px}
 .tabs button{flex:none;min-height:40px;padding:0 18px;border-radius:20px;border:1px solid #241a1b2e;font-weight:500;white-space:nowrap;transition:background .2s,color .2s}
 .tabs button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--ground)}
 .tabs button:focus-visible{outline-offset:-4px}
+.catlink{display:block;margin:14px auto 0;min-height:36px;padding:0 16px;border-radius:18px;border:1px solid #241a1b2e;font-size:14px;color:var(--soft)}
 .wall{--n:2;list-style:none;margin:0 auto;padding:22px var(--gut) 0;max-width:1180px;display:flex;flex-wrap:wrap;justify-content:center;gap:26px var(--gap)}
 .wall li{width:calc((100% - (var(--n) - 1)*var(--gap))/var(--n))}
 .wall li[hidden]{display:none}
@@ -112,6 +113,7 @@ h2{margin:0;font:400 22px/1.2 "Gilda Display",Georgia,serif}h2:focus-visible{out
 <body>
 <header><h1><img src="img/logo.webp" alt="Shubh Studios" width="1100" height="849"></h1><p>Wedding invitations. Tap a design to preview it.</p></header>
 <nav class="tabs" aria-label="Categories"></nav>
+<button class="catlink" type="button" hidden></button>
 <main id="wall"></main>
 <footer>Dholak photograph by adil113, CC BY 2.0, cropped and cut out.</footer>
 <dialog id="view" aria-labelledby="vn">
@@ -174,7 +176,13 @@ wall.innerHTML=`<ul class="wall">${S.flatMap(([g,list])=>list.map(t=>[t[0],t[1],
  +`<div class="igc"><a class="ig" href="https://www.instagram.com/theshubhstudios"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8h.01"/></svg>@theshubhstudios</a></div>`;
 const cards=[...wall.querySelectorAll('.card')],tabs=$('.tabs');
 tabs.innerHTML=['All',...S.map(s=>s[0])].map((g,k)=>`<button type="button" aria-pressed="${!k}">${g}</button>`).join('');
-const only=g=>{[...tabs.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===g));cards.forEach(c=>{c.parentElement.hidden=g!=='All'&&c.parentElement.dataset.g!==g})};
+// each category has its own link: ?c=pahadi, ?c=south-indian, ?c=save-the-date ...
+const slug=g=>g.toLowerCase().replace(/\s+/g,'-'),catlink=$('.catlink');
+const catUrl=g=>{const u=new URL(location.href);u.hash='';g==='All'?u.searchParams.delete('c'):u.searchParams.set('c',slug(g));return u.toString()};
+const only=g=>{[...tabs.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===g));cards.forEach(c=>{c.parentElement.hidden=g!=='All'&&c.parentElement.dataset.g!==g});
+  history.replaceState(null,'',catUrl(g));catlink.hidden=g==='All';catlink.textContent='Copy link to '+g;catlink.dataset.g=g};
+catlink.onclick=async()=>{const u=catUrl(catlink.dataset.g);const t=catlink.textContent;try{await navigator.clipboard.writeText(u)}catch{const a=document.createElement('textarea');a.value=u;document.body.append(a);a.select();try{document.execCommand('copy')}catch{}a.remove()}catlink.textContent='Link copied';setTimeout(()=>catlink.textContent=t,1800)};
+{const c=new URLSearchParams(location.search).get('c'),g=S.find(s=>slug(s[0])===c);if(g)only(g[0])}
 tabs.onclick=e=>{const b=e.target.closest('button');if(!b)return;only(b.textContent);if(scrollY>wall.offsetTop-tabs.offsetHeight)scrollTo({top:wall.offsetTop-tabs.offsetHeight})};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)$('video',track)?.pause();else if(view.open)film()});
 
@@ -191,7 +199,7 @@ $('.share').onclick=async()=>{const [id,name]=T[cur],data={title:name+' · Shubh
       if(navigator.canShare?.({files:[f]}))data.files=[f]}catch{}
     try{await navigator.share(data)}catch(e){if(e.name!=='AbortError'){await copy(data.url);toast('Link copied')}}
   }else{await copy(data.url);toast('Link copied')}};
-$('.dm').onclick=()=>{const ok=copy(asked());window.open('https://ig.me/m/'+IG,'_blank','noopener');ok.then(r=>toast(r?'Message copied. Paste it in the chat and send.':'Opening Instagram. Tell us the design name: '+T[cur][1]))};
+$('.dm').onclick=()=>{const ok=copy(asked());window.open('https://www.instagram.com/'+IG+'/','_blank','noopener');ok.then(r=>toast(r?'Message copied. Tap Message on our profile, paste and send.':'Tap Message on our profile and tell us the design: '+T[cur][1]))};
 
 /* viewer ----------------------------------------------------------------- */
 let cur=-1,at=0,held=false,pushed=false,raf=0;
