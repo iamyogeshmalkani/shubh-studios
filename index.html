@@ -60,7 +60,7 @@ footer{padding:36px var(--gut) max(28px,env(safe-area-inset-bottom));color:var(-
 }
 
 /* one design, full screen: the film first, then every page */
-dialog{--bar:calc(56px + env(safe-area-inset-top));--foot:calc(100px + env(safe-area-inset-bottom));--h:min(calc(100dvh - var(--bar) - var(--foot)),calc((100vw - 52px)*16/9));--w:calc(var(--h)*9/16);
+dialog{--bar:calc(56px + env(safe-area-inset-top));--foot:calc(160px + env(safe-area-inset-bottom));--h:min(calc(100dvh - var(--bar) - var(--foot)),calc((100vw - 52px)*16/9));--w:calc(var(--h)*9/16);
   position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--dark);color:#f4f3f1;overflow:hidden}
 dialog[open]{display:grid;grid-template-rows:var(--bar) minmax(0,1fr) var(--foot)}
 dialog::backdrop{background:var(--dark)}
@@ -79,6 +79,14 @@ h2{margin:0;font:400 22px/1.2 "Gilda Display",Georgia,serif}h2:focus-visible{out
 .next img{opacity:.32}
 .next span{position:absolute;inset:auto 20px 24px;font:400 28px/1.15 "Gilda Display",Georgia,serif}
 .next small{display:block;font:500 14px/1.4 Figtree,system-ui,sans-serif;margin-bottom:6px}
+.foot{display:grid;grid-template-rows:auto minmax(0,1fr);align-content:center;gap:12px;min-height:0;padding-top:10px}
+.acts{display:flex;gap:10px;justify-content:center;padding:0 16px}
+.act{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #f4f3f13d;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:500;font-size:15px;white-space:nowrap;transition:background .2s,color .2s,transform .2s var(--ease)}
+.act svg{width:20px;height:20px;flex:none}
+.act.dm{background:#f4f3f1;border-color:#f4f3f1;color:var(--ink)}
+.act:active{transform:scale(.97)}
+.toast{position:absolute;left:50%;bottom:calc(var(--foot) + 8px);translate:-50% 8px;max-width:calc(100% - 32px);padding:10px 16px;border-radius:18px;background:#f4f3f1;color:var(--ink);font-size:14px;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,translate .25s var(--ease);z-index:3}
+.toast.on{opacity:1;translate:-50% 0}
 .thumbs{display:flex;gap:6px;justify-content:safe center;align-items:center;overflow-x:auto;scrollbar-width:none;padding:0 16px env(safe-area-inset-bottom)}
 .thumbs button{position:relative;flex:none;width:36px;height:64px;border-radius:3px;opacity:.5;transition:opacity .25s,transform .35s var(--ease)}
 .thumbs button::after{content:"";position:absolute;inset:-10px -3px}
@@ -87,13 +95,14 @@ h2{margin:0;font:400 22px/1.2 "Gilda Display",Georgia,serif}h2:focus-visible{out
 .thumbs button[aria-current=true]{opacity:1;transform:translateY(-4px);box-shadow:0 0 0 2px var(--dark),0 0 0 3.5px #f4f3f1}
 .side{display:none}
 @media(min-width:1000px) and (hover:hover){
-  dialog{--bar:76px;--foot:112px}
+  dialog{--bar:76px;--foot:176px}
   .bar{padding-inline:36px 24px}h2{font-size:28px}
   .track{gap:28px}.track>*{cursor:pointer}
   .side{position:absolute;top:50%;margin-top:-46px;width:56px;height:56px;border-radius:50%;background:#f4f3f1;color:var(--ink);display:grid;place-items:center;transition:transform .2s var(--ease),opacity .2s}
   .side svg{width:24px;height:24px}.side.l{left:36px}.side.r{right:36px}
   .side:hover{transform:scale(1.06)}.side:active{transform:scale(.96)}.side[disabled]{opacity:0;pointer-events:none}
   .thumbs button:hover{opacity:1}
+  .act:not(.dm):hover{background:#f4f3f11f}
 }
 ::view-transition-group(card){animation-duration:.45s;animation-timing-function:var(--ease)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.3s}
@@ -108,7 +117,14 @@ h2{margin:0;font:400 22px/1.2 "Gilda Display",Georgia,serif}h2:focus-visible{out
 <dialog id="view" aria-labelledby="vn">
   <div class="bar"><h2 id="vn" tabindex="-1"></h2><button class="x" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
   <div class="track"></div>
-  <div class="thumbs"></div>
+  <div class="foot">
+    <div class="acts">
+      <button class="act share" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 8l4-4 4 4M5 13v5a2 2 0 002 2h10a2 2 0 002-2v-5"/></svg>Share</button>
+      <button class="act dm" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><path d="M17.2 6.8h.01"/></svg>Message us on Instagram</button>
+    </div>
+    <div class="thumbs"></div>
+  </div>
+  <div class="toast" role="status" aria-live="polite"></div>
   <button class="side l" type="button" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg></button>
   <button class="side r" type="button" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5l7 7-7 7"/></svg></button>
 </dialog>
@@ -161,6 +177,21 @@ tabs.innerHTML=['All',...S.map(s=>s[0])].map((g,k)=>`<button type="button" aria-
 const only=g=>{[...tabs.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===g));cards.forEach(c=>{c.parentElement.hidden=g!=='All'&&c.parentElement.dataset.g!==g})};
 tabs.onclick=e=>{const b=e.target.closest('button');if(!b)return;only(b.textContent);if(scrollY>wall.offsetTop-tabs.offsetHeight)scrollTo({top:wall.offsetTop-tabs.offsetHeight})};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)$('video',track)?.pause();else if(view.open)film()});
+
+/* sharing: the design's name and link travel together, no screenshot needed ---- */
+const IG='theshubhstudios',toastEl=$('.toast');let toastT=0;
+const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>toastEl.classList.remove('on'),3200)};
+const designLink=()=>location.origin+location.pathname+'#'+T[cur][0];
+const group=()=>S.find(g=>g[1].includes(T[cur]))[0];
+const asked=()=>`Hi Shubh Studios! I like the "${T[cur][1]}" (${group()}) invitation design.\n${designLink()}`;
+const copy=async t=>{try{await navigator.clipboard.writeText(t);return true}catch{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';view.append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok}};
+$('.share').onclick=async()=>{const [id,name]=T[cur],data={title:name+' · Shubh Studios',text:`${name} wedding invitation design by Shubh Studios`,url:designLink()};
+  if(navigator.share){
+    try{const b=await (await fetch(`video/${id}.mp4`)).blob(),f=new File([b],`${id}.mp4`,{type:'video/mp4'});
+      if(navigator.canShare?.({files:[f]}))data.files=[f]}catch{}
+    try{await navigator.share(data)}catch(e){if(e.name!=='AbortError'){await copy(data.url);toast('Link copied')}}
+  }else{await copy(data.url);toast('Link copied')}};
+$('.dm').onclick=()=>{const ok=copy(asked());window.open('https://ig.me/m/'+IG,'_blank','noopener');ok.then(r=>toast(r?'Message copied. Paste it in the chat and send.':'Opening Instagram. Tell us the design name: '+T[cur][1]))};
 
 /* viewer ----------------------------------------------------------------- */
 let cur=-1,at=0,held=false,pushed=false,raf=0;
